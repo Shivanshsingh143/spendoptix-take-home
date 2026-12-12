@@ -1,0 +1,41 @@
+row,issue_code,severity,detail
+3,NOT_SELLABLE,1,"Meta placements (Facebook, Instagram, Messenger, WhatsApp) are bought in Meta Ads Manager / Marketing API, not as DV360 curated deals. 315M looks like Meta's India app user base, not facebook.com web reach."
+4,NOT_SELLABLE,1,"WhatsApp ads exist only inside the app's Updates tab (since June 2025), sold by Meta. whatsapp.com website has no ad slots."
+5,NOT_SELLABLE,1,Netflix has no ad-supported plan in India (India excluded from ads rollout; Sept 2026 e4m: 'has plans to roll out ads in India'). No ad inventory to sell.
+1,REACH_EXCEEDS_PUBLISHER_TOTAL,2,"rows [1, 2] add to 460.4M but JioStar India reports ~440M users in total - rows overlap and must never be summed"
+2,REACH_UNIT_UNDEFINED,2,130.4M CTV reach is above India's ~65M CTV households (~207M viewers); only possible if 'reach' means people - unit not stated
+6,WRONG_LANGUAGE,2,reported Marathi but property is Hindi
+8,WRONG_LANGUAGE,2,reported Punjabi but property is Hindi/English/Marathi/Bengali/Tamil/Malayalam/Gujarati/Telugu/Kannada
+10,WRONG_LANGUAGE,2,reported English but property is Hindi
+12,DUPLICATE_PROPERTY,2,"rows [12, 13] are the same property (Way2News - Short News App) listed twice"
+12,REACH_CONFLICT,2,"same app shows reach [10.0, 13.5]M - using 10M (conservative)"
+15,HOLD_REVIEW,2,"Roblox sells in-experience immersive and rewarded-video ads via Google Ad Manager (PG/PMP), not standard display. Young user base needs brand-safety and age-targeting review. Not 'premium OTT/CTV/regional'."
+16,HOLD_REVIEW,2,Unofficial exam-results site; ownership and ad quality (made-for-advertising check) need review before it is listed as premium. Not news.
+1,MISCLASSIFIED_ENVIRONMENT,3,"platform 'Mobile OTT' / environment 'App, OTT' -> App (OTT is a content type, not an ad environment)"
+4,REPEATED_REACH_VALUE,3,reach 45M also appears on row(s) 9 - possible copy/paste
+6,PLACEHOLDER_FLOOR,3,"floor Rs 60 is shared by 9/16 rows across very different inventory - looks like a default, not a real floor"
+7,PLACEHOLDER_FLOOR,3,"floor Rs 60 is shared by 9/16 rows across very different inventory - looks like a default, not a real floor"
+8,PLACEHOLDER_FLOOR,3,"floor Rs 60 is shared by 9/16 rows across very different inventory - looks like a default, not a real floor"
+8,SELLER_NOT_CONFIRMED,3,zeenews.india.com could not be reached by the crawler; app-ads.txt still to check.
+9,REPEATED_REACH_VALUE,3,reach 45M also appears on row(s) 4 - possible copy/paste
+10,PLACEHOLDER_FLOOR,3,"floor Rs 60 is shared by 9/16 rows across very different inventory - looks like a default, not a real floor"
+12,PLACEHOLDER_FLOOR,3,"floor Rs 60 is shared by 9/16 rows across very different inventory - looks like a default, not a real floor"
+12,REPEATED_REACH_VALUE,3,reach 13.5M also appears on row(s) 14 - possible copy/paste
+13,MISCLASSIFIED_ENVIRONMENT,3,"platform 'Mobile OTT' / environment 'App, OTT' -> App (OTT is a content type, not an ad environment)"
+13,PLACEHOLDER_FLOOR,3,"floor Rs 60 is shared by 9/16 rows across very different inventory - looks like a default, not a real floor"
+13,VIDEO_FLOOR_NOT_ABOVE_DISPLAY,3,video floor Rs 60 is not above the display floor - unlikely
+14,PLACEHOLDER_FLOOR,3,"floor Rs 60 is shared by 9/16 rows across very different inventory - looks like a default, not a real floor"
+14,REPEATED_REACH_VALUE,3,reach 13.5M also appears on row(s) 12 - possible copy/paste
+14,LANGUAGE_UNRESOLVED,3,'Multilingual' cannot be filtered - need explicit languages
+14,SELLER_NOT_CONFIRMED,3,"dailyhunt.in/ads.txt: 2,265 lines; none of the 42 Google DIRECT accounts resolves to VerSe/Dailyhunt by name - confirm the publisher's own seller ID."
+15,PLACEHOLDER_FLOOR,3,"floor Rs 60 is shared by 9/16 rows across very different inventory - looks like a default, not a real floor"
+16,PLACEHOLDER_FLOOR,3,"floor Rs 60 is shared by 9/16 rows across very different inventory - looks like a default, not a real floor"
+3,DEVICE_SPLIT_UNKNOWN,4,'Web/mWeb' mixes desktop and mobile web; mobile share unknown
+4,DEVICE_SPLIT_UNKNOWN,4,'Web/mWeb' mixes desktop and mobile web; mobile share unknown
+6,DEVICE_SPLIT_UNKNOWN,4,'Web/mWeb' mixes desktop and mobile web; mobile share unknown
+9,DEVICE_SPLIT_UNKNOWN,4,'Web/mWeb' mixes desktop and mobile web; mobile share unknown
+10,DEVICE_SPLIT_UNKNOWN,4,'Web/mWeb' mixes desktop and mobile web; mobile share unknown
+11,MISSING_IDENTIFIER,4,brand name only - need app store / bundle ID
+13,MALFORMED_VALUE,4,"language value 'Telugu, Tamil, + Hindi' is malformed"
+14,DEVICE_SPLIT_UNKNOWN,4,'Web/mWeb' mixes desktop and mobile web; mobile share unknown
+16,DEVICE_SPLIT_UNKNOWN,4,'Web/mWeb' mixes desktop and mobile web; mobile share unknown
