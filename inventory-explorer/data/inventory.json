@@ -216,8 +216,8 @@
     "JioHotstar"
    ],
    "rows": [
-    1,
-    12
+    2,
+    13
    ],
    "categories": [
     "Entertainment",
@@ -265,7 +265,7 @@
     {
      "label": "Mobile and web app",
      "rows": [
-      1
+      2
      ],
      "type": "OTT",
      "env": [
@@ -359,7 +359,7 @@
     {
      "label": "Connected TV",
      "rows": [
-      12
+      13
      ],
      "type": "CTV",
      "env": [
@@ -460,8 +460,8 @@
     "ZEE5: Movies, TV Shows, Series"
    ],
    "rows": [
-    4,
-    19
+    5,
+    20
    ],
    "categories": [
     "Entertainment",
@@ -510,7 +510,7 @@
     {
      "label": "Mobile and web app",
      "rows": [
-      4
+      5
      ],
      "type": "OTT",
      "env": [
@@ -605,7 +605,7 @@
     {
      "label": "Connected TV",
      "rows": [
-      19
+      20
      ],
      "type": "CTV",
      "env": [
@@ -707,8 +707,8 @@
     "Jiotv+"
    ],
    "rows": [
-    6,
-    13
+    7,
+    14
    ],
    "categories": [
     "Entertainment",
@@ -758,8 +758,8 @@
     {
      "label": "Connected TV",
      "rows": [
-      13,
-      6
+      14,
+      7
      ],
      "type": "CTV",
      "env": [
@@ -860,7 +860,7 @@
     "Jio Setup Box"
    ],
    "rows": [
-    16
+    17
    ],
    "categories": [
     "Entertainment",
@@ -908,7 +908,7 @@
     {
      "label": "Set-top box home screen and live TV",
      "rows": [
-      16
+      17
      ],
      "type": "CTV",
      "env": [
@@ -1009,7 +1009,7 @@
     "Sun NXT - Live TV & Movies"
    ],
    "rows": [
-    7
+    8
    ],
    "categories": [
     "Entertainment",
@@ -1047,7 +1047,7 @@
     {
      "label": "App on mobile, web and TV",
      "rows": [
-      7
+      8
      ],
      "type": "OTT",
      "env": [
@@ -1153,8 +1153,8 @@
     "aajtak.in"
    ],
    "rows": [
-    3,
-    30
+    4,
+    31
    ],
    "categories": [
     "News"
@@ -1185,7 +1185,7 @@
     {
      "label": "Live TV app",
      "rows": [
-      3
+      4
      ],
      "type": "OTT",
      "env": [
@@ -1277,7 +1277,7 @@
     {
      "label": "aajtak.in website",
      "rows": [
-      30
+      31
      ],
      "type": "Web",
      "env": [
@@ -1375,7 +1375,7 @@
     "DramaBox - Stream Drama Shorts"
    ],
    "rows": [
-    2
+    3
    ],
    "categories": [
     "Entertainment"
@@ -1410,7 +1410,7 @@
     {
      "label": "Mobile app",
      "rows": [
-      2
+      3
      ],
      "type": "OTT",
      "env": [
@@ -1512,7 +1512,7 @@
     "Soda Reels - Drama & show"
    ],
    "rows": [
-    9
+    10
    ],
    "categories": [
     "Entertainment"
@@ -1548,7 +1548,7 @@
     {
      "label": "Mobile app",
      "rows": [
-      9
+      10
      ],
      "type": "OTT",
      "env": [
@@ -1649,7 +1649,7 @@
     "Fun Drama - Watch Short Dramas"
    ],
    "rows": [
-    10
+    11
    ],
    "categories": [
     "Entertainment"
@@ -1682,7 +1682,7 @@
     {
      "label": "Mobile app",
      "rows": [
-      10
+      11
      ],
      "type": "OTT",
      "env": [
@@ -1782,7 +1782,7 @@
     "Viki: Asian Dramas & Movies"
    ],
    "rows": [
-    5
+    6
    ],
    "categories": [
     "Entertainment"
@@ -1814,7 +1814,7 @@
     {
      "label": "App on mobile, web and TV",
      "rows": [
-      5
+      6
      ],
      "type": "OTT",
      "env": [
@@ -1918,7 +1918,7 @@
     "Plex: Find Movies & TV Shows"
    ],
    "rows": [
-    8
+    9
    ],
    "categories": [
     "Entertainment"
@@ -1950,7 +1950,7 @@
     {
      "label": "App on mobile, web and TV",
      "rows": [
-      8
+      9
      ],
      "type": "OTT",
      "env": [
@@ -2053,7 +2053,7 @@
     "SAMSUNG TV PLUS"
    ],
    "rows": [
-    18
+    19
    ],
    "categories": [
     "Entertainment",
@@ -2099,7 +2099,7 @@
     {
      "label": "Samsung smart TVs",
      "rows": [
-      18
+      19
      ],
      "type": "CTV",
      "env": [
@@ -2200,7 +2200,7 @@
     "Xiaomi TV+: Watch Live TV"
    ],
    "rows": [
-    17
+    18
    ],
    "categories": [
     "Entertainment",
@@ -2246,7 +2246,7 @@
     {
      "label": "Xiaomi smart TVs",
      "rows": [
-      17
+      18
      ],
      "type": "CTV",
      "env": [
@@ -2346,7 +2346,7 @@
     "Coolita Channel"
    ],
    "rows": [
-    11
+    12
    ],
    "categories": [
     "Entertainment"
@@ -2378,7 +2378,7 @@
     {
      "label": "Coolita smart TVs",
      "rows": [
-      11
+      12
      ],
      "type": "CTV",
      "env": [
@@ -2477,7 +2477,7 @@
     "TCL CHANNEL"
    ],
    "rows": [
-    15
+    16
    ],
    "categories": [
     "Entertainment",
@@ -2511,7 +2511,7 @@
     {
      "label": "TCL and iFFALCON smart TVs",
      "rows": [
-      15
+      16
      ],
      "type": "CTV",
      "env": [
@@ -2611,7 +2611,7 @@
     "Browser TV Web - BrowseHere"
    ],
    "rows": [
-    14
+    15
    ],
    "categories": [
     "Utilities"
@@ -2645,7 +2645,7 @@
     {
      "label": "Browser app on smart TVs",
      "rows": [
-      14
+      15
      ],
      "type": "CTV",
      "env": [
@@ -2744,7 +2744,7 @@
     "MovieArk: Stream Movies & Live"
    ],
    "rows": [
-    20
+    21
    ],
    "categories": [
     "Entertainment"
@@ -2777,7 +2777,7 @@
     {
      "label": "App on Android and Google TVs",
      "rows": [
-      20
+      21
      ],
      "type": "CTV",
      "env": [
@@ -2875,7 +2875,7 @@
     "moneycontrol.com"
    ],
    "rows": [
-    21
+    22
    ],
    "categories": [
     "Finance",
@@ -2910,7 +2910,7 @@
     {
      "label": "Website",
      "rows": [
-      21
+      22
      ],
      "type": "Web",
      "env": [
@@ -3008,7 +3008,7 @@
     "newsbytesapp.com"
    ],
    "rows": [
-    22
+    23
    ],
    "categories": [
     "News",
@@ -3045,7 +3045,7 @@
     {
      "label": "Website",
      "rows": [
-      22
+      23
      ],
      "type": "Web",
      "env": [
@@ -3142,7 +3142,7 @@
     "cricbuzz.com"
    ],
    "rows": [
-    23
+    24
    ],
    "categories": [
     "Sports"
@@ -3181,7 +3181,7 @@
     {
      "label": "Website",
      "rows": [
-      23
+      24
      ],
      "type": "Web",
      "env": [
@@ -3279,7 +3279,7 @@
     "navbharattimes.indiatimes.com"
    ],
    "rows": [
-    24
+    25
    ],
    "categories": [
     "News",
@@ -3309,7 +3309,7 @@
     {
      "label": "Website",
      "rows": [
-      24
+      25
      ],
      "type": "Web",
      "env": [
@@ -3407,7 +3407,7 @@
     "learncbse.in"
    ],
    "rows": [
-    25
+    26
    ],
    "categories": [
     "Education"
@@ -3438,7 +3438,7 @@
     {
      "label": "Website",
      "rows": [
-      25
+      26
      ],
      "type": "Web",
      "env": [
@@ -3534,7 +3534,7 @@
     "hindustantimes.com"
    ],
    "rows": [
-    26
+    27
    ],
    "categories": [
     "News",
@@ -3566,7 +3566,7 @@
     {
      "label": "Website",
      "rows": [
-      26
+      27
      ],
      "type": "Web",
      "env": [
@@ -3665,7 +3665,7 @@
     "livehindustan.com"
    ],
    "rows": [
-    27
+    28
    ],
    "categories": [
     "News",
@@ -3694,7 +3694,7 @@
     {
      "label": "Website",
      "rows": [
-      27
+      28
      ],
      "type": "Web",
      "env": [
@@ -3791,7 +3791,7 @@
     "jagran.com"
    ],
    "rows": [
-    28
+    29
    ],
    "categories": [
     "News",
@@ -3821,7 +3821,7 @@
     {
      "label": "Website",
      "rows": [
-      28
+      29
      ],
      "type": "Web",
      "env": [
@@ -3919,7 +3919,7 @@
     "eenadu.net"
    ],
    "rows": [
-    29
+    30
    ],
    "categories": [
     "News",
@@ -3945,7 +3945,7 @@
     {
      "label": "Website",
      "rows": [
-      29
+      30
      ],
      "type": "Web",
      "env": [
@@ -4037,112 +4037,112 @@
   {
    "kind": "Duplicate",
    "who": "JioHotstar",
-   "rows": "Rows 1 and 12",
+   "rows": "Rows 2 and 13",
    "found": "Same service listed for mobile and for TV.",
    "did": "Merged into one property with two buying options (₹155 and ₹220). Reach uses the larger audience, never the sum."
   },
   {
    "kind": "Duplicate",
    "who": "ZEE5",
-   "rows": "Rows 4 and 19",
+   "rows": "Rows 5 and 20",
    "found": "Same service listed for mobile and for TV.",
    "did": "Merged into one property with two buying options (₹180 and ₹235)."
   },
   {
    "kind": "Name variant",
    "who": "JioTV+",
-   "rows": "Rows 6 and 13",
+   "rows": "Rows 7 and 14",
    "found": "“JioTV+: LiveTV & OTTs” and “Jiotv+” are one TV app, with identical 18M users and two prices.",
    "did": "Merged. Kept the TV price of ₹165, because the app runs only on TVs."
   },
   {
    "kind": "Name variant",
    "who": "Aaj Tak",
-   "rows": "Rows 3 and 30",
+   "rows": "Rows 4 and 31",
    "found": "“Hindi News:Aaj Tak Live TV App” and aajtak.in are one news brand.",
    "did": "Merged into one property with an app option (₹110) and a website option (₹70)."
   },
   {
    "kind": "Name clean-up",
    "who": "Jio Set-Top Box",
-   "rows": "Row 16",
+   "rows": "Row 17",
    "found": "Listed as “Jio Setup Box”.",
    "did": "Renamed. Kept apart from JioTV+ because it is a device, but marked as the same homes."
   },
   {
    "kind": "Price outlier",
    "who": "Plex",
-   "rows": "Row 8",
+   "rows": "Row 9",
    "found": "₹265 is 1.7× the OTT median of ₹155.",
    "did": "Flagged. Floor starts from a capped ₹194. Also held back as non-Indian."
   },
   {
    "kind": "Price outlier",
    "who": "Sun NXT",
-   "rows": "Row 7",
+   "rows": "Row 8",
    "found": "₹245 is 1.6× the OTT median.",
    "did": "Flagged. Floor starts from a capped ₹194. May be a genuine regional premium."
   },
   {
    "kind": "Price outlier",
    "who": "Samsung TV Plus",
-   "rows": "Row 18",
+   "rows": "Row 19",
    "found": "₹330 is 1.5× the CTV median of ₹220.",
    "did": "Flagged. Floor starts from a capped ₹275. May reflect wealthier homes: confirm the quote."
   },
   {
    "kind": "Non-Indian",
    "who": "Rakuten Viki",
-   "rows": "Row 5",
+   "rows": "Row 6",
    "found": "US-based service for Korean and Asian drama, with no Indian programming.",
    "did": "Held back from results. One switch brings it back."
   },
   {
    "kind": "Non-Indian",
    "who": "Plex",
-   "rows": "Row 8",
+   "rows": "Row 9",
    "found": "US service for personal media and Western channels.",
    "did": "Held back from results. One switch brings it back."
   },
   {
    "kind": "Doubtful users",
    "who": "MovieArk",
-   "rows": "Row 20",
+   "rows": "Row 21",
    "found": "1.25M monthly users in India against about 2M Play installs worldwide.",
    "did": "Kept as listed with low confidence and a warning."
   },
   {
    "kind": "Doubtful users",
    "who": "NewsBytes",
-   "rows": "Row 22",
+   "rows": "Row 23",
    "found": "15M users listed, but a traffic tool showed about 1.15M visits a month in 2025.",
    "did": "Kept as listed with low confidence and a warning."
   },
   {
    "kind": "Wrong format",
    "who": "BrowseHere TV Browser",
-   "rows": "Row 14",
+   "rows": "Row 15",
    "found": "A web browser priced like premium TV video.",
    "did": "Set to display only and Utilities, so it stays out of video plans."
   },
   {
    "kind": "Wrong format",
    "who": "Short-drama apps",
-   "rows": "Rows 2, 9 and 10",
+   "rows": "Rows 3, 10 and 11",
    "found": "DramaBox, Soda Reels and Fun Drama are listed as OTT but are vertical mobile clips.",
    "did": "Still video, but not counted as premium video."
   },
   {
    "kind": "Shared audience",
    "who": "TCL Channel, BrowseHere, MovieArk",
-   "rows": "Rows 14, 15 and 20",
+   "rows": "Rows 15, 16 and 21",
    "found": "All three belong to TCL's FFalcon.",
    "did": "Combined reach counts the group once."
   },
   {
    "kind": "Verified",
    "who": "Moneycontrol",
-   "rows": "Row 21",
+   "rows": "Row 22",
    "found": "44,860,000 matches Comscore's March 2026 figure.",
    "did": "Marked as known, high confidence."
   }

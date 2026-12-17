@@ -5,7 +5,7 @@ Nothing here is measured audience data. Every split = a stated baseline + named 
 and the same steps are written into `method` so the UI can show the working.
 Standard library only.  Run:  python3 src/build_data.py
 """
-import csv, json, pathlib, statistics
+import csv, json, pathlib, re, statistics
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 SRC = {  # public sources actually consulted (Dec 2026)
@@ -249,14 +249,14 @@ for p in P:
         pr=profile(l,p); src_row=R[l.get("price_row",l["rows"][0])]; mau=src_row["mau"]
         a=spread(METRO,p["langs"],boost); s=spread(STATE,p["langs"],boost)
         geo={k:round(v*pr["metro"]/100,5) for k,v in a.items()}; geo.update({k:round(v*(1-pr["metro"]/100),5) for k,v in s.items()})
-        lines.append(dict(label=l["label"],rows=l["rows"],type=src_row["type"],env=l["env"],platforms=l["plat"],media=l["media"],premium=l["premium"],mau=mau,
+        lines.append(dict(label=l["label"],rows=[n+1 for n in l["rows"]],type=src_row["type"],env=l["env"],platforms=l["plat"],media=l["media"],premium=l["premium"],mau=mau,
             **price(src_row["type"],src_row["cpm"],mau),**pr,geo=geo,affinity=l["aff"],conf=l["conf"],price_note=l.get("pnote","")))
     lead=max(lines,key=lambda x:x["mau"]); st={}
     for k,v in lead["geo"].items(): k=METRO_STATE.get(k,k); st[k]=st.get(k,0)+v
     top=sorted(st.items(),key=lambda x:-x[1]); national=sum(v for _,v in top[:5])<.75
     core=[k for k,v in top if v>=.05]
     out.append(dict(id=p["id"],name=p["name"],owner=p["owner"],origin=p.get("origin","Indian"),held=p.get("held",False),group=p.get("group",p["id"]),
-        listed=sorted({R[n]["property_name"] for l in p["lines"] for n in l["rows"]}),rows=sorted(n for l in p["lines"] for n in l["rows"]),
+        listed=sorted({R[n]["property_name"] for l in p["lines"] for n in l["rows"]}),rows=sorted(n+1 for l in p["lines"] for n in l["rows"]),
         categories=p["cats"],languages=p["langs"],lang_conf=p["lconf"],lang_note=p["lnote"],national=national,states=core,
         geo_note=("National: no five states hold three quarters of its users." if national else "Named states: five or fewer states hold at least three quarters of its users.")+" State shares come from its language mix and each state's online population.",
         mau=lead["mau"],mau_conf=p["mau"][0],mau_note=p["mau"][1],note=p["note"],sources=p["src"],lines=lines))
@@ -279,6 +279,8 @@ issues=[
  ("Shared audience","TCL Channel, BrowseHere, MovieArk","Rows 14, 15 and 20","All three belong to TCL's FFalcon.","Combined reach counts the group once."),
  ("Verified","Moneycontrol","Row 21","44,860,000 matches Comscore's March 2026 figure.","Marked as known, high confidence."),
 ]
+# Published row numbers match a spreadsheet, where the header is row 1. Inside this script, 1 is the first data row.
+issues=[(k,w,re.sub(r"\d+",lambda m:str(int(m[0])+1),r),f,d) for k,w,r,f,d in issues]
 data=dict(generated="17 Dec 2026",input_rows=len(raw),languages=LANGS,metros=METROS,states=list(STATE),metro_state=METRO_STATE,weights={**{k:v[0] for k,v in METRO.items()},**{k:v[0] for k,v in STATE.items()}},medians=med,universe=664900000,sources=SRC,properties=out,
   issues=[dict(zip(("kind","who","rows","found","did"),i)) for i in issues])
 (ROOT/"data/inventory.json").write_text(json.dumps(data,ensure_ascii=False,indent=1),encoding="utf-8")

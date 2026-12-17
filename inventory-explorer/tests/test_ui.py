@@ -46,6 +46,9 @@ with sync_playwright() as pw:
     if SHOT: g.screenshot(path=SHOT+"/detail.png")
     assert g.evaluate("__x.P.every(p=>p.lines.every(l=>[l.gender,l.age,l.income].every(s=>__x.counts(s,l.mau).reduce((a,b)=>a+b,0)===l.mau)))")
     g.click("#dc [data-x]")
+    for who,txt in (("newsbytes","From file, unverified"),("moneycontrol","Known")):
+        g.click("#clear"); g.locator(f'tr[data-id="{who}"] .nm').click(); r=g.locator("#dc section").first.inner_text(); assert txt in r and (txt=="Known" or "Known" not in r),r; g.click("#dc [data-x]")
+    g.click("#demo")
     # shortlist and budget
     for i in range(3): g.locator("#tb .star").nth(i).click()
     g.click('[data-tab=plan]'); assert g.locator("#pl tbody tr").count()==3

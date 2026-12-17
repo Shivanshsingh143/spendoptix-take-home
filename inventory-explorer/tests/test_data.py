@@ -1,7 +1,11 @@
 """Data rules from the brief.  Run: python3 tests/test_data.py"""
 import json, pathlib, itertools
 D=json.loads((pathlib.Path(__file__).resolve().parent.parent/"data/inventory.json").read_text(encoding="utf-8")); P=D["properties"]; by={p["id"]:p for p in P}
-rows=sorted(n for p in P for n in p["rows"]); assert rows==list(range(1,31)),"every input row used exactly once"
+rows=sorted(n for p in P for n in p["rows"]); assert rows==list(range(2,32)),"every input row used exactly once, numbered as in a spreadsheet"
+import csv
+raw=list(csv.reader(open(pathlib.Path(__file__).resolve().parent.parent/"data/input.csv",encoding="utf-8")))
+for p in P:
+    assert {raw[n-1][0] for n in p["rows"]}==set(p["listed"]),p["name"]
 assert len({p["name"].lower() for p in P})==len(P)
 seen={}
 for p in P:
