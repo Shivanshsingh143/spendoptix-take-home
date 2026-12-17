@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ad inventory explorer</title>
+<meta name="claude:search" content="A planning tool for Indian OTT, connected TV, app and web ad inventory. Set inventory and audience filters, see matching properties with price, reach and audience shares, open any row to see how each value was estimated, then build a shortlist with a budget. White and cobalt data-table layout.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a0d18);--ink:light-dark(#10142b,#eceffc);--mute:light-dark(#555c7a,#a5adcb);--line:light-dark(#d9def0,#283052);--zone:light-dark(#eef2ff,#131930);--blue:light-dark(#1240e0,#8fa8ff);--strip:#1240e0;--bar:light-dark(#1240e0,#6f8dff);--warn:light-dark(#9a3a00,#ffb27a);--warnbg:light-dark(#fff0e4,#33200f);--pop:light-dark(#fff,#171e38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.15;margin:0}h2{font-size:22px}h3{font-size:16px}
+p{margin:0}button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:8px 14px;min-height:40px}button:hover{border-color:var(--blue)}
+.go{background:var(--strip);color:#fff;border-color:var(--strip);font-weight:600}.link{border:0;background:none;color:var(--blue);padding:4px 6px;min-height:32px;text-align:left}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.w{max-width:1400px;margin:auto;padding-inline:20px}.m{color:var(--mute)}.s{font-size:13px}
+input:not([type=checkbox]),select,textarea{border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:8px 10px;min-height:40px}
+.scroll{overflow-x:auto}a{color:var(--blue)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>.top{background:var(--strip);color:#fff;padding:18px 0}.top .w{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}.top h1{font-size:28px}.top p{opacity:.9;font-size:14px}.top nav{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}.top nav button{background:transparent;color:#fff;border-color:#ffffff80}.top nav button[aria-selected=true]{background:#fff;color:#1240e0;font-weight:600}</style>
+<header class="top"><div class="w"><div><h1>Ad inventory explorer</h1><p>Indian OTT, connected TV, app and web</p></div>
+<nav role="tablist"><button role="tab" data-tab="explore" aria-selected="true">Explore</button><button role="tab" data-tab="plan" aria-selected="false">Shortlist <span id="plN">0</span></button><button role="tab" data-tab="quality" aria-selected="false">Data checks</button><button role="tab" data-tab="method" aria-selected="false">Method</button></nav></div></header>
+<main>
+<style>
+.fl{background:var(--zone);border-bottom:1px solid var(--line);padding:14px 0}.brief{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.brief input{flex:1 1 320px}
+.frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.frow>b{width:76px;font-weight:600;font-size:14px}
+details.f{position:relative}details.f>summary{list-style:none;cursor:pointer;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 12px;min-height:40px;font-size:14px}summary::-webkit-details-marker{display:none}
+details.f>summary::after{content:"▾";margin-left:8px;color:var(--mute)}details.f.on>summary{border-color:var(--blue);color:var(--blue);font-weight:600}
+.pop{position:absolute;z-index:20;top:calc(100% + 4px);left:0;background:var(--pop);border:1px solid var(--line);border-radius:8px;padding:8px;width:270px;max-height:340px;overflow:auto;box-shadow:0 10px 30px #0003}
+.pop label{display:flex;gap:10px;align-items:center;padding:7px 6px;border-radius:4px;font-size:14px;cursor:pointer}.pop label:hover{background:var(--zone)}.pop label span:last-child{margin-left:auto;color:var(--mute);font-size:13px}.pop .ind{padding-left:26px}
+.pop input[type=checkbox],.tog input{width:18px;height:18px;accent-color:var(--strip);flex:none}.pa{position:sticky;bottom:0;width:100%;margin-top:6px}.rng{display:flex;gap:8px}.rng label{display:block;padding:4px}.rng input{width:100%}
+.tog{display:inline-flex;gap:8px;align-items:center;font-size:14px;min-height:40px;cursor:pointer}.act{margin-left:auto;display:flex;gap:8px}
+@media(max-width:700px){.frow>b{width:100%}.act{margin-left:0;width:100%}.act button{flex:1}.pop{position:fixed;inset:auto 12px 12px;width:auto;max-height:60vh}}
+</style>
+<section id="explore">
+<div class="fl"><div class="w">
+<form class="brief" id="bf"><input id="brief" aria-label="Paste a brief" placeholder="Paste a brief, for example: women 25–34 in metros, Hindi and English, premium video, under ₹250 CPM"><button>Read brief</button><button type="button" id="demo">Try the test brief</button></form>
+<p class="s m" id="bmsg" hidden></p>
+<div class="frow" id="r1"><b>Inventory</b></div><div class="frow" id="r2"><b>Audience</b></div>
+<div class="frow"><label class="tog"><input type="checkbox" id="premium"> Premium video only</label><label class="tog"><input type="checkbox" id="foreign"> Include non-Indian services</label>
+<label class="tog">Audience match <select id="strict"><option value="0.8">Close to average or better</option><option value="1.2">Strong skew only</option><option value="0">Any share at all</option></select></label>
+<div class="act"><button id="clear">Clear all</button><button class="go" id="apply">Apply</button></div></div>
+<p class="s" id="pend" style="color:var(--warn);margin-top:6px" hidden>You have changes that are not applied yet.</p>
+</div></div>
+<style>
+.sum{display:grid;grid-template-columns:repeat(4,auto) minmax(260px,1fr);gap:20px 36px;padding:22px 0 16px;align-items:start}.k b{display:block;font:600 34px/1.1 "Space Grotesk",Inter,sans-serif}.k span{font-size:13px;color:var(--mute);display:block;max-width:210px}
+.mb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px;font-size:13px}.mb div{display:grid;grid-template-columns:80px minmax(0,1fr) 46px;gap:8px;align-items:center}.mb em{text-align:right;font-style:normal}
+.tr{height:8px;background:var(--line);border-radius:2px;display:block}.tr i{display:block;height:100%;background:var(--bar);border-radius:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding-bottom:12px}.chips button{font-size:13px;min-height:32px;padding:4px 10px;background:var(--zone)}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:10px;border-bottom:1px solid var(--line);white-space:nowrap}th:nth-child(1),td:nth-child(1),th.l,td.l{text-align:left}
+#res{min-width:1120px}#res th{padding:0;border-bottom:2px solid var(--ink);vertical-align:bottom}#res th button{border:0;background:none;width:100%;text-align:inherit;font-weight:600;font-size:13px;padding:8px 10px;white-space:normal;line-height:1.25}#res th[aria-sort] button{color:var(--blue)}
+#res tbody tr{cursor:pointer}#res tbody tr:hover td{background:var(--zone)}#res td:first-child,#res th:first-child{position:sticky;left:0;background:var(--bg);z-index:1;white-space:normal;width:250px}
+.nm{border:0;background:none;padding:0;min-height:0;font-weight:600;text-align:left;color:var(--blue)}.fit{display:inline-block;min-width:34px;text-align:center;background:var(--strip);color:#fff;border-radius:4px;padding:2px 6px;font-weight:600}
+.fg{color:var(--warn);font-size:13px;display:block}.sub{display:block;font-size:13px;color:var(--mute)}.star{min-height:34px;padding:4px 10px;font-size:13px}.star[aria-pressed=true]{background:var(--strip);color:#fff}
+.empty{background:var(--zone);padding:28px;border-radius:8px;margin:10px 0}.empty .opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.near{padding:18px 0 40px}.near li{margin:6px 0}.near ul{padding-left:18px;margin:8px 0}
+@media(max-width:1000px){.sum{grid-template-columns:repeat(2,minmax(0,1fr))}.sum .mw{grid-column:1/-1}}@media(max-width:560px){.k b{font-size:28px}.mb{grid-template-columns:1fr}#res td:first-child,#res th:first-child{width:150px;min-width:150px}}
+</style>
+<div class="w"><div class="sum" aria-live="polite"><div class="k"><b id="kN"></b><span id="kNs"></span></div><div class="k"><b id="kC"></b><span id="kCs"></span></div><div class="k"><b id="kR"></b><span id="kRs"></span></div><div class="k"><b id="kT"></b><span id="kTs"></span></div>
+<div class="mw"><div class="s" style="margin-bottom:6px"><b>Matching people in the top 8 metros</b> <span class="m">(estimated)</span></div><div class="mb" id="mb"></div></div></div>
+<div class="chips" id="chips"></div>
+<div class="scroll" id="tw"><table id="res"><thead><tr id="hd"></tr></thead><tbody id="tb"></tbody></table></div>
+<div class="empty" id="empty" hidden></div>
+<p class="s m" id="foot" style="padding:10px 0">All audience and reach figures are estimates. Open a property to see how each was worked out. <button class="link s" id="csv">Download CSV</button><button class="link s" id="ccsv">Copy CSV</button><span id="cmsg"></span></p>
+<div class="near" id="near"></div></div>
+</section>
+<style>.pg{padding:26px 0 60px}.pg>.w>p{max-width:72ch;margin:8px 0 18px}.ctl{display:flex;flex-wrap:wrap;gap:14px;margin:14px 0}.ctl label{font-size:13px}.ctl input,.ctl select{display:block;margin-top:4px;width:190px}.iss{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 32px}.iss article{padding:14px 0;border-top:1px solid var(--line)}.iss h3 small{font-weight:500;color:var(--warn);font-family:Inter;font-size:13px;display:block;margin-bottom:3px}.tot{display:flex;flex-wrap:wrap;gap:16px 40px;margin:18px 0}.meth{columns:2 420px;column-gap:48px}.meth section{break-inside:avoid;margin-bottom:22px}.meth p{margin-top:6px}</style>
+<section id="plan" class="pg" hidden><div class="w"><h2>Shortlist and budget</h2><p class="m">Impressions = budget ÷ CPM × 1,000. Reach is capped at the people who match your filters.</p>
+<div class="ctl"><label>Budget (₹)<input id="bud" type="number" min="0" step="50000" value="1000000"></label><label>Times each person sees it<input id="freq" type="number" min="1" max="20" value="3"></label><label>Split budget<select id="split"><option value="reach">By matching reach</option><option value="even">Evenly</option></select></label></div><div id="pl"></div></div></section>
+<section id="quality" class="pg" hidden><div class="w"><h2>What was wrong in the file, and what we did</h2><p class="m" id="qs"></p><div class="iss" id="iss"></div></div></section>
+<section id="method" class="pg" hidden><div class="w"><h2>How the estimates work</h2><p class="m">The file gives a name, a type, a price and monthly users. Everything else comes from the rules below, applied the same way to every property.</p><div class="meth" id="meth"></div></div></section>
+</main>
+<style>
+dialog{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(620px,100vw);max-width:none;border:0;border-left:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0}dialog::backdrop{background:#0007}
+.dh{position:sticky;top:0;background:var(--strip);color:#fff;padding:16px 20px;display:flex;gap:12px;align-items:start;z-index:2}.dh h2{flex:1}.dh button{background:transparent;color:#fff;border-color:#ffffff80}.db{padding:18px 20px 60px}.db>section{border-top:1px solid var(--line);padding:14px 0}.db h3{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-bottom:6px}
+.tag{font:500 13px Inter,sans-serif;padding:1px 8px;border-radius:4px;background:var(--zone)}.tag.k1{background:var(--strip);color:#fff}.tag.low{background:var(--warnbg);color:var(--warn)}
+.why{background:var(--zone);padding:14px 16px;border-radius:8px;margin:12px 0}.why ul{margin:6px 0 0;padding-left:18px}.bars{display:grid;gap:5px;margin:8px 0;font-size:14px}.bars div{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 44px 92px;gap:10px;align-items:center}.bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}.how{font-size:13px;color:var(--mute)}.big{font:600 26px/1.2 "Space Grotesk",Inter,sans-serif}.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}.lt{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.lt [aria-pressed=true]{background:var(--strip);color:#fff}
+@media(max-width:480px){.bars div{grid-template-columns:104px minmax(0,1fr) 40px 80px;gap:6px}}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><div id="dc"></div></dialog>
+<script>
+{
+const D=/*DATA*/null, P=D.properties, $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sum=a=>a.reduce((x,y)=>x+y,0), fmt=n=>n>=1e9?(n/1e9).toFixed(1)+'B':n>=1e6?(n/1e6).toFixed(n>=1e8?0:1).replace(/\.0$/,'')+'M':n>=1e3?Math.round(n/1e3)+'K':String(Math.round(n));
+const full=n=>Math.round(n).toLocaleString('en-IN'), pc=x=>{const v=x*100;return v>0&&v<1?'<1%':v<10&&v%1?v.toFixed(1).replace(/\.0$/,'')+'%':Math.round(v)+'%'}, rs=n=>'₹'+full(n);
+const GEN=['Men','Women','Unknown'],AGE=['18–24','25–34','35–44','45–54','55+'],HHI=['Premium (₹1,00,000+)','Upper-Middle (₹60,000–99,999)','Middle (₹30,000–59,999)','Lower-Middle (₹15,000–29,999)','Value (under ₹15,000)'];
+const CATS=['Sports','News','Kids','Entertainment','Music','Regional','Finance','Lifestyle','Gaming','Education','Shopping','Utilities'];
+const AFF=['Cricket fans','Movie buffs','Drama and serial fans','Regional cinema fans','News followers','Investors and business','Auto intenders','Young parents','Students and exam prep','Music lovers','Tech enthusiasts','Smart-home households','Beauty and fashion','K-drama and Asian content'];
+const TOP='Top 8 metros',NAT='National',wt=sum(Object.values(D.weights));
+const DEF={platform:['Platform',1,['Android','iOS','Web','CTV/Smart TV']],media:['Media type',1,['Display','Video']],env:['Environment',1,['App','OTT','CTV','Web/mWeb']],geo:['Geography',1,[NAT,TOP,...D.metros,...D.states]],cat:['Content category',1,CATS],lang:['Language',1,D.languages],floor:['Floor CPM',1],cpm:['CPM',1],aff:['Affinity',2,AFF],gender:['Gender',2,GEN],age:['Age',2,AGE],hhi:['Household income',2,HHI]};
+const LISTS=Object.keys(DEF).filter(k=>DEF[k][2]);
+const blank=()=>({...Object.fromEntries(LISTS.map(k=>[k,[]])),floor:[null,null],cpm:[null,null],premium:false,foreign:false,strict:.8});
+const copy=f=>JSON.parse(JSON.stringify(f));
+let draft=blank(),F=blank(),sort=['fit',-1],res=[];
+let short=[];try{short=JSON.parse(localStorage.getItem('shortlist')||'[]').filter(i=>P.some(p=>p.id===i))}catch(e){}
+
+/* ---------- matching and reach ---------- */
+const atoms=g=>{const s=new Set();for(const x of g){if(x===TOP)D.metros.forEach(m=>s.add(m));else if(x!==NAT){s.add(x);for(const[m,st]of Object.entries(D.metro_state))if(st===x)s.add(m)}}return[...s]};
+const geoShare=(p,l,g)=>!g.length?1:g.includes(NAT)&&p.national?1:Math.min(1,sum(atoms(g).map(a=>l.geo[a]||0)));
+const geoOK=(p,l,g)=>!g.length||g.some(x=>{if(x===NAT)return p.national;if(x===TOP)return true;const a=atoms([x]);return sum(a.map(i=>l.geo[i]||0))>=.4*sum(a.map(i=>D.weights[i]))/wt});
+const pick=(arr,names,sel)=>sel.length?sum(sel.map(s=>arr[names.indexOf(s)]))/100:1;
+const share={lang:(p,l,f)=>f.lang.length?sum(f.lang.map(x=>p.languages[x]||0))/100:1,gender:(p,l,f)=>pick(l.gender,GEN,f.gender),age:(p,l,f)=>pick(l.age,AGE,f.age),hhi:(p,l,f)=>pick(l.income,HHI,f.hhi),aff:(p,l,f)=>f.aff.length?Math.max(0,...f.aff.map(a=>l.affinity[a]||0))/100:1,geo:(p,l,f)=>geoShare(p,l,f.geo)};
+const lead=p=>p.lines.reduce((a,b)=>b.mau>a.mau?b:a);
+const live=P.filter(p=>!p.held);
+const norm=(k,f)=>sum(live.map(p=>share[k](p,lead(p),f)))/live.length;
+const hit=(a,b)=>!b.length||b.some(x=>a.includes(x));
+const inR=(v,[a,b])=>(a==null||v>=a)&&(b==null||v<=b);
+function fails(p,l,f,N){const o=[];
+ if(!hit(l.platforms,f.platform))o.push('platform');if(!hit(l.media,f.media))o.push('media');if(!hit(l.env,f.env))o.push('env');if(!geoOK(p,l,f.geo))o.push('geo');
+ if(!hit(p.categories,f.cat))o.push('cat');if(!hit(Object.keys(p.languages),f.lang))o.push('lang');if(!inR(l.floor,f.floor))o.push('floor');if(!inR(l.cpm,f.cpm))o.push('cpm');
+ if(f.premium&&!l.premium)o.push('premium');if(!hit(Object.keys(l.affinity),f.aff))o.push('aff');
+ for(const k of['gender','age','hhi'])if(f[k].length){const s=share[k](p,l,f);if(s<=0||s<f.strict*N[k])o.push(k)}
+ return o}
+const norms=f=>Object.fromEntries(['gender','age','hhi'].map(k=>[k,f[k].length?norm(k,f):0]));
+const parts=(p,l,f)=>['geo','lang','gender','age','hhi','aff'].map(k=>[k,share[k](p,l,f)]);
+const inT=(p,l,f)=>parts(p,l,f).reduce((a,[,s])=>a*s,1);
+const reachOf=(p,l,f)=>Math.max(1,Math.round(l.mau*inT(p,l,f)));
+function run(f){const N=norms(f),out=[];for(const p of P){if(p.held&&!f.foreign)continue;const ok=p.lines.filter(l=>!fails(p,l,f,N).length);if(!ok.length)continue;
+  const l=ok.reduce((a,b)=>reachOf(p,b,f)>reachOf(p,a,f)?b:a);out.push({p,l,ok,reach:reachOf(p,l,f),t:inT(p,l,f)})}
+ const mr=Math.max(...out.map(r=>r.reach)),mt=Math.max(...out.map(r=>r.t)),mc=Math.min(...out.map(r=>r.l.cpm/r.t));
+ for(const r of out){r.eff=r.l.cpm/r.t;r.fit=Math.round((70*Math.max(0,Math.log10(r.reach/1e3)/Math.max(1,Math.log10(mr/1e3)))+15*r.t/mt+15*mc/r.eff)*(r.l.flag||r.p.mau_conf==='Low'?.85:1))}
+ return out}
+/* people reached once: same-owner device groups count once, the rest overlap at random across India's online video users */
+function dedupe(rows){const g={};for(const r of rows){const k=r.p.group;if(!g[k]||r.l.mau>g[k].l.mau)g[k]=r}const v=Object.values(g),raw=sum(v.map(r=>r.l.mau));if(!raw)return{rows:v,k:1};return{rows:v,k:D.universe*(1-v.reduce((a,r)=>a*(1-Math.min(.95,r.l.mau/D.universe)),1))/raw}}
+const people=rows=>{const d=dedupe(rows);return sum(d.rows.map(r=>r.reach))*d.k};
+
+/* ---------- filter controls: built once, never rebuilt ---------- */
+const count=(k,v)=>live.filter(p=>k==='cat'?p.categories.includes(v):k==='lang'?v in p.languages:k==='aff'?p.lines.some(l=>v in l.affinity):p.lines.some(l=>k==='geo'?geoOK(p,l,[v]):({platform:l.platforms,media:l.media,env:l.env}[k]||[]).includes(v))).length;
+for(const[k,[n,row,opts]]of Object.entries(DEF)){const d=document.createElement('details');d.className='f';d.id='f-'+k;
+ d.innerHTML=`<summary>${n}</summary><div class="pop">`+(opts?opts.map((o,i)=>`<label class="${k==='geo'&&D.metros.includes(o)?'ind':''}"><input type="checkbox" id="c-${k}-${i}" data-k="${k}" value="${esc(o)}"><span>${esc(o)}</span>${row===1||k==='aff'?`<span>${count(k,o)}</span>`:''}</label>`).join(''):`<div class="rng"><label>From ₹<input id="${k}0" type="number" min="0" step="5" inputmode="numeric"></label><label>Up to ₹<input id="${k}1" type="number" min="0" step="5" inputmode="numeric"></label></div><p class="s m" style="padding:4px">${k==='floor'?'Lowest price worth opening with. Estimated.':'Price in the source file.'}</p>`)+'<button class="go pa" type="button">Apply</button></div>';$('r'+row).append(d)}
+document.addEventListener('click',e=>document.querySelectorAll('details.f[open]').forEach(d=>d.contains(e.target)||(d.open=false)));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('details.f[open]').forEach(d=>{d.open=false;d.firstChild.focus()})});
+document.querySelector('.fl').addEventListener('input',e=>{const t=e.target,k=t.dataset.k;
+ if(k)draft[k]=[...document.querySelectorAll(`[data-k="${k}"]:checked`)].map(x=>x.value);
+ else if(/^(floor|cpm)[01]$/.test(t.id))draft[t.id.slice(0,-1)][+t.id.slice(-1)]=t.value===''?null:+t.value;
+ else if(t.id==='premium'||t.id==='foreign')draft[t.id]=t.checked;else if(t.id==='strict')draft.strict=+t.value;else return;labels()});
+const rt=([a,b])=>a!=null&&b!=null?`₹${a}–${b}`:a!=null?`₹${a}+`:`up to ₹${b}`;
+const active=f=>Object.keys(DEF).filter(k=>DEF[k][2]?f[k].length:f[k].some(x=>x!=null)).concat(f.premium?['premium']:[]);
+const nameOf=k=>k==='premium'?'Premium video':DEF[k][0];
+const valOf=(k,f)=>k==='premium'?'only':DEF[k][2]?f[k].map(x=>x.replace(/ \(.*/,'')).join(' or '):rt(f[k]);
+function labels(){const a=active(draft);for(const k in DEF){const d=$('f-'+k),on=a.includes(k);d.classList.toggle('on',on);d.firstChild.textContent=DEF[k][0]+(on?DEF[k][2]?` (${draft[k].length})`:' '+rt(draft[k]):'')}$('pend').hidden=JSON.stringify(draft)===JSON.stringify(F)}
+function sync(){document.querySelectorAll('[data-k]').forEach(c=>c.checked=draft[c.dataset.k].includes(c.value));for(const k of['floor','cpm'])for(const i of[0,1])$(k+i).value=draft[k][i]??'';$('premium').checked=draft.premium;$('foreign').checked=draft.foreign;$('strict').value=String(draft.strict);labels()}
+const apply=()=>{F=copy(draft);labels();render()}, set=f=>{draft=copy(f);sync();apply()};
+const without=(f,k)=>{const g=copy(f);if(k==='premium')g.premium=false;else g[k]=DEF[k][2]?[]:[null,null];return g};
+const closeApply=()=>{document.querySelectorAll('details.f[open]').forEach(d=>d.open=false);apply()};$('apply').onclick=closeApply;document.querySelectorAll('.pa').forEach(b=>b.onclick=closeApply);$('clear').onclick=()=>{$('brief').value='';$('bmsg').hidden=true;set(blank())};
+
+/* ---------- paste a brief ---------- */
+function parse(t){const f=blank(),s=' '+t.toLowerCase().replace(/[–—]/g,'-').replace(/,(?=\d{2,3}\b)/g,'')+' ',has=r=>r.test(s);
+ if(has(/\b(women|woman|female|females|ladies|moms|mothers)\b/))f.gender.push('Women');if(has(/\b(men|man|male|males)\b/))f.gender.push('Men');
+ const A=[[18,24],[25,34],[35,44],[45,54],[55,99]],a=s.match(/\b(\d{2})\s*(?:-|to)\s*(\d{2})\b/),b=s.match(/\b(\d{2})\s*\+/);if(a||b){const lo=+(a||b)[1],hi=a?+a[2]:99;A.forEach(([x,y],i)=>{if(x<=hi&&y>=lo)f.age.push(AGE[i])})}
+ if(has(/\bmetros?\b|top 8/))f.geo.push(TOP);if(has(/\b(national|all india|pan.?india)\b/))f.geo.push(NAT);const al={'Delhi NCR':'delhi|ncr',Bengaluru:'bengaluru|bangalore','Uttar Pradesh':'uttar pradesh|up',Mumbai:'mumbai|bombay'};
+ for(const g of[...D.metros,...D.states])if(new RegExp('\\b('+(al[g]||g.toLowerCase())+')\\b').test(g==='Uttar Pradesh'?s.replace(/up to/g,''):s))f.geo.push(g);
+ for(const l of D.languages)if(s.includes(l.toLowerCase()))f.lang.push(l);
+ if(has(/\bpremium video|premium (ott|ctv|inventory)/)){f.premium=true;f.media=['Video']}else if(has(/\bvideo\b/))f.media.push('Video');if(has(/\b(display|banner)s?\b/))f.media.push('Display');
+ if(has(/\bctv|connected tv|smart tv\b/))f.env.push('CTV');if(has(/\bott\b/))f.env.push('OTT');if(has(/\b(web|website|websites|mweb)\b/))f.env.push('Web/mWeb');if(has(/\bapps?\b/))f.env.push('App');
+ for(const p of['Android','iOS'])if(s.includes(p.toLowerCase()))f.platform.push(p);
+ for(const c of['Sports','News','Kids','Music','Finance','Lifestyle','Education','Gaming','Shopping','Entertainment','Regional'])if(new RegExp('\\b'+c.toLowerCase().replace(/s$/,'s?')+'\\b').test(s))f.cat.push(c);
+ const q={'Cricket fans':/cricket/,'Movie buffs':/movie|film/,'Drama and serial fans':/serial|drama/,'Auto intenders':/auto intender|car buyer/,'Young parents':/parents|mothers|moms/,'Investors and business':/investor/,'Students and exam prep':/student/,'Tech enthusiasts':/\btech\b/};for(const k in q)if(has(q[k]))f.aff.push(k);
+ if(has(/affluent|premium (household|audience|income)|high.income|nccs a/))f.hhi=[HHI[0],HHI[1]];
+ const mx=s.match(/(?:under|below|upto|up to|less than|max(?:imum)?|within|<)\s*(?:cpm\s*(?:of\s*)?)?(?:₹|rs\.?|inr)?\s*(\d{2,4})\b(?!\s*(?:lakh|cr|k\b|%))/);if(mx)f[/floor/.test(s)?'floor':'cpm'][1]=+mx[1];
+ const bg=s.match(/(?:₹|rs\.?|inr)?\s*([\d.]+)\s*(lakhs?|lacs?|crores?|cr)\b/);if(bg)$('bud').value=Math.round(+bg[1]*(/^l/.test(bg[2])?1e5:1e7));return f}
+const TEST='Reach women 25–34 in metros, Hindi and English, on premium video, under ₹250 CPM.';
+function read(t){const f=parse(t),a=active(f);$('bmsg').hidden=false;if(!a.length){$('bmsg').textContent='No filters found in that text. Try naming an audience, language, place or price.';return}set(f);$('bmsg').textContent='Read as: '+a.map(k=>`${nameOf(k)}: ${valOf(k,f)}`).join('; ')+'. Check the filters and adjust if needed.'}
+$('bf').onsubmit=e=>{e.preventDefault();if($('brief').value.trim())read($('brief').value)};$('demo').onclick=()=>{$('brief').value=TEST;read(TEST)};
+
+/* ---------- results ---------- */
+const audF=(k,d)=>({...blank(),[k]:F[k].length?F[k]:d});
+const short1=a=>a.map(x=>x.replace(/ \(.*/,'')).join(' + ');
+const cols=()=>[['name','Property'],['fit','Fit'],['cpm','CPM'],['floor','Floor CPM (est.)'],['mau','India monthly users'],['reach','Reach in your filters (est.)'],['t','Users who match (est.)'],['g',(F.gender.length?short1(F.gender):'Women')+' (est.)'],['a','Age '+(F.age.length?F.age.join(' + '):'25–34')+' (est.)'],['h',(F.hhi.length?short1(F.hhi):'Premium + Upper-Middle')+' income (est.)'],['m','In top 8 metros (est.)'],['x','']];
+const val=(r,c)=>({name:r.p.name.toLowerCase(),fit:r.fit,cpm:r.l.cpm,floor:r.l.floor,mau:r.p.mau,reach:r.reach,t:r.t,g:share.gender(r.p,r.l,audF('gender',['Women'])),a:share.age(r.p,r.l,audF('age',['25–34'])),h:share.hhi(r.p,r.l,audF('hhi',[HHI[0],HHI[1]])),m:r.l.metro/100}[c]);
+function render(){res=run(F);const[c,d]=sort;res.sort((x,y)=>{const a=val(x,c),b=val(y,c);return(a<b?-1:a>b?1:0)*d||y.reach-x.reach});
+ const tot=F.foreign?P.length:live.length,av=a=>Math.round(sum(a.map(r=>r.l.cpm))/a.length),cl=res.filter(r=>!r.l.flag);
+ $('kN').textContent=res.length;$('kNs').textContent=`of ${tot} properties match`;
+ $('kC').textContent=res.length?rs(av(res)):'–';$('kCs').textContent='average CPM'+(cl.length&&cl.length<res.length?`, or ${rs(av(cl))} without ${res.length-cl.length} price-flagged`:'');
+ $('kR').textContent=res.length?fmt(people(res)):'–';$('kRs').textContent='people in your filters, overlap removed (est.)';
+ $('kT').textContent=res.length?fmt(people(res.map(r=>({...r,reach:r.l.mau})))):'–';$('kTs').textContent='total India users of these properties, overlap removed (est.)';
+ const dd=dedupe(res),nf={...F,geo:[]},mv=D.metros.map(m=>sum(dd.rows.map(r=>r.l.mau*inT(r.p,r.l,nf)*(r.l.geo[m]||0)))*dd.k),mx=Math.max(1,...mv);
+ $('mb').innerHTML=D.metros.map((m,i)=>`<div><span>${m}</span><span class="tr"><i style="width:${mv[i]/mx*100}%"></i></span><em>${res.length?fmt(mv[i]):'–'}</em></div>`).join('');
+ const a=active(F);$('chips').innerHTML=a.map(k=>`<button data-rm="${k}" aria-label="Remove ${esc(nameOf(k))}">${esc(nameOf(k))}: ${esc(valOf(k,F))} ×</button>`).join('');
+ $('hd').innerHTML=cols().map(([k,n])=>k==='x'?'<th><span hidden>Shortlist</span></th>':`<th ${sort[0]===k?`aria-sort="${sort[1]<0?'descending':'ascending'}"`:''}><button data-s="${k}">${esc(n)}${sort[0]===k?(sort[1]<0?' ↓':' ↑'):''}</button></th>`).join('');
+ $('tb').innerHTML=res.map(r=>{const{p,l}=r,o=p.lines.filter(x=>x!==l);return`<tr data-id="${p.id}"><td><button class="nm">${esc(p.name)}</button><span class="sub">${esc(l.label)}</span>${p.held?'<span class="fg">Non-Indian service</span>':''}${p.mau_conf==='Low'?'<span class="fg">Check user count</span>':''}</td><td><span class="fit">${r.fit}</span></td><td>${rs(l.cpm)}${l.flag?'<span class="fg">High for type</span>':''}${o.map(x=>`<span class="sub">${x.env[0].replace('/mWeb','')} ₹${x.cpm}</span>`).join('')}</td><td>${rs(l.floor)}</td><td>${fmt(p.mau)}${l.mau!==p.mau?`<span class="sub">${fmt(l.mau)} on this option</span>`:''}</td><td><b>${fmt(r.reach)}</b></td>${['t','g','a','h','m'].map(c=>`<td>${pc(val(r,c))}</td>`).join('')}<td><button class="star" data-st="${p.id}" aria-pressed="${short.includes(p.id)}">${short.includes(p.id)?'Added':'Add'}</button></td></tr>`}).join('');
+ $('tw').hidden=$('foot').hidden=!res.length;$('empty').hidden=!!res.length;if(!res.length)empty(a);near(a);plan()}
+function empty(a){const tr=a.map(k=>[[k],run(without(F,k)).length]).filter(x=>x[1]);
+ if(!tr.length)for(let i=0;i<a.length;i++)for(let j=i+1;j<a.length;j++){const n=run(without(without(F,a[i]),a[j])).length;if(n)tr.push([[a[i],a[j]],n])}
+ tr.sort((x,y)=>y[1]-x[1]);const b=tr[0];
+ $('empty').innerHTML=`<h2>No property meets all of these filters</h2><p style="margin-top:8px">${b?`Loosen <b>${b[0].map(nameOf).join('</b> and <b>')}</b> first. It brings back ${b[1]} ${b[1]>1?'properties':'property'}.`:'Clear the filters and start with language or environment.'}</p><div class="opts">${tr.slice(0,5).map(([k,n],i)=>`<button class="${i?'':'go'}" data-drop="${k}">Remove ${k.map(nameOf).join(' and ')} (${n})</button>`).join('')}${F.strict>0&&run({...F,strict:0}).length?`<button data-any="1">Accept any audience share (${run({...F,strict:0}).length})</button>`:''}</div>`}
+function near(a){const N=norms(F),o=[];if(a.length)for(const p of P){if(res.some(r=>r.p===p))continue;let b=null;for(const l of p.lines){const f=fails(p,l,F,N);if(p.held&&!F.foreign)f.push('held');if(!b||f.length<b.f.length)b={l,f}}if(b.f.length===1)o.push([p,b.l,b.f[0]])}
+ const why={held:()=>'is a non-Indian service, so it is held back',cpm:(p,l)=>`costs ₹${l.cpm} CPM`,floor:(p,l)=>`has a floor of ₹${l.floor}`,lang:p=>`is in ${Object.keys(p.languages).join(', ')}`,premium:(p,l)=>'is not premium video',gender:(p,l)=>`has only ${pc(share.gender(p,l,F))} ${short1(F.gender).toLowerCase()}`,age:(p,l)=>`has only ${pc(share.age(p,l,F))} aged ${F.age.join(' or ')}`,hhi:(p,l)=>`has only ${pc(share.hhi(p,l,F))} in that income group`,media:(p,l)=>`sells ${l.media.join(' and ').toLowerCase()} only`,geo:()=>'has few users there',cat:p=>`is ${p.categories.join(', ')}`,platform:(p,l)=>`runs on ${l.platforms.join(', ')}`,env:(p,l)=>`is ${l.env.join(', ')}`,aff:()=>'does not over-index on that interest'};
+ $('near').innerHTML=o.length?`<h2>Just missed</h2><p class="m s">Each of these fails only one filter.</p><ul>${o.map(([p,l,k])=>`<li><button class="nm" data-open="${p.id}">${esc(p.name)}</button> ${esc(why[k](p,l))}.</li>`).join('')}</ul>`:''}
+$('hd').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const k=b.dataset.s;sort=sort[0]===k?[k,-sort[1]]:[k,k==='name'||k==='cpm'||k==='floor'?1:-1];render();document.querySelector(`[data-s="${k}"]`).focus()};
+const toggle=id=>{short=short.includes(id)?short.filter(x=>x!==id):[...short,id];try{localStorage.setItem('shortlist',JSON.stringify(short))}catch(e){}render()};
+$('tb').onclick=e=>{const s=e.target.closest('[data-st]');if(s)return toggle(s.dataset.st);const r=e.target.closest('tr');if(r)open(r.dataset.id)};
+$('chips').onclick=e=>{const b=e.target.closest('[data-rm]');if(b)set(without(F,b.dataset.rm))};
+$('empty').onclick=e=>{const b=e.target.closest('[data-drop]');if(b)set(b.dataset.drop.split(',').reduce(without,F));else if(e.target.closest('[data-any]'))set({...F,strict:0})};
+$('near').onclick=e=>{const b=e.target.closest('[data-open]');if(b)open(b.dataset.open)};
+
+/* ---------- detail ---------- */
+const counts=(sh,n)=>{const r=sh.map(s=>s*n/100),o=r.map(Math.floor);let k=n-sum(o);r.map((x,i)=>[x-o[i],i]).sort((a,b)=>b[0]-a[0]).forEach(([,i])=>{if(k-->0)o[i]++});return o};
+const tag=(known,c)=>`<span class="tag ${known?'k1':''}">${known?'Known':'Estimated'}</span><span class="tag ${c==='Low'?'low':''}">${c} confidence</span>`;
+const bars=(n,s,c)=>`<div class="bars">${n.map((x,i)=>`<div><span>${esc(x)}</span><span class="tr"><i style="width:${Math.min(100,s[i])}%"></i></span><em>${pc(s[i]/100)}</em><em class="m">${c?full(c[i]):''}</em></div>`).join('')}</div>`;
+const srcs=a=>[...new Set(a)].filter(Boolean).map(k=>`<a href="${esc(D.sources[k][1])}" target="_blank" rel="noopener">${esc(D.sources[k][0])}</a>`).join('; ');
+const sec=(h,t,b,how,s)=>`<section><h3>${h} ${t}</h3>${b}<p class="how">${how}${s&&s.length?' Source: '+srcs(s)+'.':''}</p></section>`;
+function open(id,li){const p=P.find(x=>x.id===id),r=run({...F,foreign:true}).find(x=>x.p===p),l=li!=null?p.lines[li]:r?r.l:lead(p),i=p.lines.indexOf(l),reach=reachOf(p,l,F),ps=parts(p,l,F).filter(([k])=>F[k].length),ctv=l.type==='CTV';
+ const nmF={geo:'place',lang:'language',gender:'gender',age:'age',hhi:'income',aff:'affinity'},mets=D.metros.map(m=>(l.geo[m]||0)*100),st=Object.entries(D.states.reduce((o,s)=>(o[s]=sum(atoms([s]).map(a=>l.geo[a]||0)),o),{'Delhi NCR':l.geo['Delhi NCR']||0})).sort((a,b)=>b[1]-a[1]).slice(0,6);
+ const t=inT(p,l,F),cau=[l.flag?`The price is ${l.ratio}× the median for its type. Confirm the quote.`:'',p.mau_conf==='Low'?p.mau_note:'',p.group!==p.id||p.id==='jiostb'?'Shares viewers with other properties from the same company.':''].filter(Boolean);
+ const why=r&&active(F).length?`<div class="why"><b>Why it fits these filters</b><ul><li>About ${full(reach)} matching people, ${pc(t)} of its users.</li><li>₹${l.cpm} CPM, or about ${rs(l.cpm/t)} per 1,000 matching people if nothing else is targeted.</li><li>${esc(p.note)}</li>${cau.map(c=>`<li>Watch out: ${esc(c)}</li>`).join('')}</ul></div>`:`<div class="why">${esc(p.note)}${cau.length?`<ul>${cau.map(c=>`<li>Watch out: ${esc(c)}</li>`).join('')}</ul>`:''}${!r&&active(F).length?'<p style="margin-top:6px"><b>Does not match your current filters.</b></p>':''}</div>`;
+ $('dc').innerHTML=`<div class="dh"><h2 id="dt">${esc(p.name)}</h2><button data-st2="${p.id}">${short.includes(id)?'Remove from shortlist':'Add to shortlist'}</button><button data-x aria-label="Close">Close</button></div><div class="db"><p class="m">${esc(p.owner)}. ${esc(p.origin)}${p.held?', held back from results by default':''}.</p>
+ ${p.lines.length>1?`<div class="lt">${p.lines.map((x,j)=>`<button data-l="${j}" aria-pressed="${j===i}">${esc(x.label)}, ₹${x.cpm}</button>`).join('')}</div>`:''}${why}
+ ${sec('Reach','', `<div class="two"><div><span class="s m">Total India, monthly</span><div class="big">${full(l.mau)}</div>${tag(true,p.mau_conf)}</div><div><span class="s m">In your filters</span><div class="big">${full(reach)}</div>${tag(false,'Low')}</div></div>`,`${esc(p.mau_note)} ${ps.length?`Filter reach = ${full(l.mau)} × ${ps.map(([k,s])=>`${nmF[k]} ${pc(s)}`).join(' × ')}. It assumes these are independent of each other.`:'Add geography, language or audience filters to see reach within them.'}`,p.sources)}
+ ${sec('Price','',`<div class="two"><div><span class="s m">CPM</span><div class="big">${rs(l.cpm)}</div><span class="tag k1">Known</span><span class="tag ${l.flag?'low':''}">${l.flag?'High for type':'High confidence'}</span></div><div><span class="s m">Floor CPM</span><div class="big">${rs(l.floor)}</div>${tag(false,l.flag?'Low':'Medium')}</div></div>`,`CPM is from the source file. ${esc(l.price_note)} Floor: ${esc(l.floor_method)} It is our opening-offer rule, not a publisher quote.`)}
+ ${sec('Where the ad runs',tag(false,l.conf),`<p>Platform: ${l.platforms.join(', ')}<br>Environment: ${l.env.join(', ')}<br>Media type: ${l.media.join(', ')}<br>Premium video: ${l.premium?'yes':'no'}</p>`,`Environment starts from the file's type (${l.type}). ${l.env.includes('App')?'Mobile streaming apps count as both OTT and App. ':''}Platforms come from store listings, product pages and the type. Premium video means professional long-form or live TV, so short vertical clips, web pages and browsers do not count.`,p.sources)}
+ ${sec('Content category',tag(false,p.categories.includes('Utilities')?'Medium':'High'),`<p>${p.categories.join(', ')}</p>`,'Assigned from what the service publishes. A property can have several.')}
+ ${sec('Languages',tag(false,p.lang_conf),bars(Object.keys(p.languages),Object.values(p.languages),counts(Object.values(p.languages),l.mau)),`${esc(p.lang_note)} Percentages are the share of users who mainly use that language. ${p.lang_conf==='High'?'The list of languages is known; the mix is estimated where there is more than one.':''}`,p.sources)}
+ ${sec('Geography',tag(false,p.national?'Medium':'High'),`<p>${p.national?'National':'Named states: '+p.states.join(', ')}. Largest: ${st.slice(0,4).map(([s,v])=>`${s} ${pc(v)}`).join(', ')}.</p>`,esc(p.geo_note))}
+ ${sec('Top 8 metros: '+l.metro+'%',tag(false,'Low'),bars(D.metros,mets,D.metros.map((m,j)=>l.mau*mets[j]/100)),esc(l.m_metro),ctv?['ormax_ctv']:[])}
+ ${sec('Gender',tag(false,l.gsrc.length?'Medium':'Low'),bars(GEN,l.gender,counts(l.gender,l.mau)),esc(l.m_gender),l.gsrc)}
+ ${sec('Age',tag(false,l.gsrc.includes('ficci')?'Medium':'Low'),bars(AGE,l.age,counts(l.age,l.mau)),esc(l.m_age),l.gsrc.includes('ficci')?['ficci','kantar']:[])}
+ ${sec('Household income, monthly',tag(false,'Low'),bars(HHI.map(h=>h.replace(/ \(.*/,'')),l.income,counts(l.income,l.mau)),esc(l.m_income))}
+ ${sec('Affinities',tag(false,'Low'),bars(Object.keys(l.affinity),Object.values(l.affinity),Object.values(l.affinity).map(v=>l.mau*v/100)),'Share of users likely to have the interest, judged from the content and audience profile. People can be in several, so these do not add to 100%.')}
+ ${sec('In the source file','',`<p>${p.rows.length>1?'Rows':'Row'} ${p.rows.join(', ')}: ${p.listed.map(esc).join('; ')}</p>`,p.rows.length>1?'These rows were merged into one property.':'')}</div>`;
+ if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0;$('dc').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('x'in b.dataset)$('dlg').close();else if(b.dataset.l)open(id,+b.dataset.l);else if(b.dataset.st2){toggle(id);open(id,i)}}}
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+
+/* ---------- shortlist and budget ---------- */
+function plan(){$('plN').textContent=short.length;const all=run({...blank(),foreign:true}),m=run({...F,foreign:true});const rows=short.map(id=>{const r=m.find(x=>x.p.id===id);if(r)return{...r,ok1:true};const q=all.find(x=>x.p.id===id);return{...q,reach:reachOf(q.p,q.l,F),ok1:false}});
+ if(!rows.length){$('pl').innerHTML='<div class="empty">Nothing here yet. Use the Add button next to a property, then set a budget.</div>';return}
+ const B=Math.max(0,+$('bud').value||0),fr=Math.max(1,+$('freq').value||1),tr=sum(rows.map(r=>r.reach));let ti=0;for(const r of rows){r.b=$('split').value==='even'?B/rows.length:B*r.reach/tr;r.i=r.b/r.l.cpm*1000;r.u=Math.min(r.i/fr,r.reach);ti+=r.i}
+ const d=dedupe(rows),mxG={};for(const r of rows)mxG[r.p.group]=Math.max(mxG[r.p.group]||0,r.u);const ur=sum(Object.values(mxG))*d.k;
+ $('pl').innerHTML=`<div class="tot"><div class="k"><b>${fmt(ti)}</b><span>impressions</span></div><div class="k"><b>${fmt(ur)}</b><span>people reached, overlap removed (est.)</span></div><div class="k"><b>${ti?rs(B/ti*1000):'–'}</b><span>blended CPM</span></div></div><div class="scroll"><table style="min-width:720px"><thead><tr><th>Property</th><th>CPM</th><th>Budget</th><th>Impressions</th><th>Matching people (est.)</th><th>People reached (est.)</th><th></th></tr></thead><tbody>${rows.map(r=>`<tr><td><button class="nm" data-open="${r.p.id}">${esc(r.p.name)}</button><span class="sub">${esc(r.l.label)}</span>${r.ok1?'':'<span class="fg">Does not match current filters</span>'}</td><td>₹${r.l.cpm}</td><td>${rs(r.b)}</td><td>${fmt(r.i)}</td><td>${fmt(r.reach)}</td><td>${fmt(r.u)}</td><td><button class="star" data-st="${r.p.id}">Remove</button></td></tr>`).join('')}</tbody></table></div><p class="s m" style="margin-top:12px">This assumes the buy is targeted to your filters. Properties from the same company group count once in the people total.</p>`}
+$('pl').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.st?toggle(b.dataset.st):open(b.dataset.open)};for(const i of['bud','freq','split'])$(i).oninput=plan;
+
+/* ---------- export ---------- */
+function csv(){const h=['Property','Buying option','CPM (INR)','Floor CPM (INR, est.)','Price flag','India monthly users','User count confidence','Reach in filters (est.)','Users who match % (est.)','Men %','Women %','Unknown %',...AGE.map(a=>'Age '+a+' %'),...HHI.map(x=>'HHI '+x.replace(/ \(.*/,'')+' %'),'Top 8 metro %','Environment','Platform','Media','Category','Languages','Fit score','Filters applied'];
+ const fl=active(F).map(k=>nameOf(k)+': '+valOf(k,F)).join('; ')||'None',q=v=>`"${String(v).replace(/"/g,'""')}"`;return'\ufeff'+[h,...res.map(r=>[r.p.name,r.l.label,r.l.cpm,r.l.floor,r.l.flag?'High for type':'',r.l.mau,r.p.mau_conf,r.reach,(r.t*100).toFixed(2),...r.l.gender,...r.l.age,...r.l.income,r.l.metro,r.l.env.join(' | '),r.l.platforms.join(' | '),r.l.media.join(' | '),r.p.categories.join(' | '),Object.keys(r.p.languages).join(' | '),r.fit,fl])].map(x=>x.map(q).join(',')).join('\r\n')}
+$('csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv()],{type:'text/csv'}));a.download='inventory-results.csv';document.body.append(a);a.click();a.remove();$('cmsg').textContent=' If no file appears, use Copy CSV.'};
+$('ccsv').onclick=async()=>{try{await navigator.clipboard.writeText(csv().slice(1));$('cmsg').textContent=' Copied.'}catch(e){$('cmsg').textContent=' Copy was blocked by the browser.'}};
+
+/* ---------- static pages ---------- */
+$('qs').textContent=`${D.input_rows} rows became ${P.length} properties. ${live.length} are shown by default and ${P.length-live.length} are held back as non-Indian.`;
+$('iss').innerHTML=D.issues.map(i=>`<article><h3><small>${esc(i.kind)}, ${esc(i.rows.toLowerCase())}</small>${esc(i.who)}</h3><p>${esc(i.found)}</p><p class="m">${esc(i.did)}</p></article>`).join('');
+$('meth').innerHTML=[['Filters','Choices inside one filter widen the search (OR). Different filters narrow it (AND). One buying option must meet every filter, so a property never matches on a mix of its mobile and TV versions.'],
+['Reach in your filters','Monthly users × place × language × gender × age × income × affinity. It assumes these are independent, which real audiences are not, so treat it as a guide for comparing properties.'],
+['Audience match','Nearly every property has some women or some people aged 25–34. By default one appears only if its share is at least 80% of the average across all properties. You can tighten this or switch it off.'],
+['Place','Each state and metro gets a share based on the property’s languages and the online population there. A property matches a place when its share is at least 40% of that place’s share of online India.'],
+['Gender','Starts from a baseline: 59% male for OTT and 61% for connected TV (Ormax 2025), 70% for short drama (FICCI-EY), and 63% for websites, which is our assumption. Named adjustments follow, and each property shows its own.'],
+['Age, income and metro share','Type baselines shifted by the content, such as cricket, finance or Hindi news, and by the price of the TV. These baselines are our planning assumptions, so confidence is low. Replace them with Comscore or publisher data when available.'],
+['Floor CPM','70% of price for OTT, 75% for connected TV, 60% for web. Add 10 points above 100M users, take off 10 below 1M. Rounded down to ₹5, so it is never above the CPM.'],
+['Price outliers','A price at or above 1.5× the median for its type is flagged. The price stays visible, the floor starts from a cap of 1.25× the median, the fit score drops 15%, and the average CPM is also shown without it.'],
+['Fit score','Out of 100 within the current results: 70 for matching reach (on a log scale, so one giant does not flatten the rest), 15 for how much of the audience matches, 15 for cost per matching person. Flagged prices and doubtful user counts lose 15%.'],
+['Overlap','Screens of one service, and properties of one TV company, count once at the larger size. Others are assumed to overlap at random among 664.9M online video users (Ormax 2026).'],
+['Confidence','High: published by the company or a measurement firm. Medium: a public baseline plus our adjustment. Low: our judgement, or a figure that looks doubtful.'],
+['Not in this file','No property is mainly Gaming or Shopping, so those categories show 0.']].map(([h,t])=>`<section><h3>${h}</h3><p>${t}</p></section>`).join('')+`<section><h3>Sources</h3><p class="s">${Object.keys(D.sources).map(k=>srcs([k])).join('<br>')}</p></section>`;
+document.querySelector('nav').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;document.querySelectorAll('[data-tab]').forEach(x=>{x.setAttribute('aria-selected',x===b);$(x.dataset.tab).hidden=x!==b});scrollTo(0,0)};
+window.__x={run,blank,parse,get F(){return F},get res(){return res},P,reachOf,set,counts,people};
+sync();render();
+}
+</script></body></html>
