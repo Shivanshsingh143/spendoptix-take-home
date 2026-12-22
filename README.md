@@ -1,6 +1,8 @@
-# SpendOptix take-home: making inventory data trustworthy for a media planner
+# Ad inventory data audit: making inventory data trustworthy for a media planner
 
-**Candidate:** Shivansh Singh · **Role:** Junior Product Manager · **Date:** December 2026
+**Author:** Shivansh Singh · **Date:** December 2026 · **Tools:** Python, Excel
+
+This began as a product case study set by SpendOptix. It checks a 16-row ad inventory export against public sources, logs every issue by severity and ranks what to fix first.
 
 The short write-up is in [`docs/SpendOptix_Take_Home_Submission.pdf`](docs/SpendOptix_Take_Home_Submission.pdf) (2 pages).
 This README explains what is in the repo and how to reproduce every number.
@@ -11,6 +13,12 @@ This README explains what is in the repo and how to reproduce every number.
 - **3 language labels are wrong** (bhaskar.com is Hindi, not Marathi; Zee News is Hindi, not Punjabi; ndtv.in is Hindi, not English).
 - **Reach can't be trusted as given.** It has no stated unit, it is listed twice for some properties, and it overlaps across a publisher's rows. **9 of the 16 floors look like a ₹60 default.**
 - **The tv9hindi.com audience split can't be used yet.** Income adds to 101%, it has no source or date, it only gives gender and age separately, and the site is missing from the export.
+
+## Dashboard
+
+![KPI dashboard: 69% of rows cleared, 56% with a verified seller, 56% with a placeholder floor, 40 issues logged](dashboard/dashboard.png)
+
+The Excel file is [`dashboard/Ad_Inventory_KPI_Dashboard.xlsx`](dashboard/Ad_Inventory_KPI_Dashboard.xlsx). Its figures are formulas on the cleaned inventory and the issues log.
 
 ## Repo layout
 
@@ -27,6 +35,7 @@ This README explains what is in the repo and how to reproduce every number.
 | `src/check_audience_split.py` | Validates an audience split (sums, base, units, joint vs marginal, provenance) |
 | `src/verify_adstxt.py` | **Crawler**: fetches ads.txt/app-ads.txt and resolves Google seller IDs through sellers.json |
 | `src/planner_search.py` | **Search**: answers a planner brief, ranked by confidence, grouped by publisher, with gaps shown |
+| `dashboard/` | Excel KPI dashboard and a preview image |
 | `tests/` | Small tests for the parsers and validators |
 
 ## How to run
@@ -66,4 +75,4 @@ python -m pytest -q
 
 ## Where AI was used
 
-I used Claude, an AI assistant, to research public sources, write the scripts and draft the docs. Every number in the doc comes either from running the scripts in this repo (crawl on 12 Dec 2026) or from a source listed above.
+I used Claude, an AI assistant, to research public sources, write the scripts, draft the docs and build the Excel dashboard. Every number in the doc comes either from running the scripts in this repo (crawl on 12 Dec 2026) or from a source listed above.
